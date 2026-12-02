@@ -211,15 +211,15 @@ nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .vl p{margin:0;font-size:14.5px;color:#c3d1cc}
 @media (max-width:820px){.vhead{grid-template-columns:minmax(0,1fr)}.vlearn{grid-template-columns:minmax(0,1fr)}.gal{min-height:220px}}
 /* volunteering */
-.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:30px}
-.vc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;overflow:hidden;transition:border-color .2s,transform .2s}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:36px}
+.vc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px;overflow:hidden;transition:border-color .2s,transform .2s}
 .vc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--g),var(--c))}
 .vc:hover{border-color:rgba(52,211,153,.45);transform:translateY(-3px)}
 .vic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);margin-bottom:16px}
 .vc .when{font:500 13px "JetBrains Mono",monospace;color:var(--g)}
-.vc h3{margin:4px 0 2px;font:600 18px "Space Grotesk",sans-serif}
+.vc h3{margin:6px 0 2px;font:600 21px "Space Grotesk",sans-serif}
 .vc .org{color:var(--mute);font-size:15px}
-.vc p{margin:8px 0 0;color:#c3d1cc;font-size:15px}
+.vc p{margin:12px 0 0;color:#c3d1cc;font-size:15px}
 .vc ul{margin:12px 0 0;padding-left:18px;color:#c3d1cc;font-size:14.5px;display:grid;gap:6px}
 .vc li::marker{color:var(--g)}
 /* timeline */
@@ -363,14 +363,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </div></section>
 
 <section class="band vband" id="voluntariado"><div class="wrap">
-  <div>
+  <div class="vhead">
     <div>
       <span class="eyebrow rv" data-t="ey_vol">// voluntariado</span>
       <h2 class="rv" data-t="h_vol">Voluntariado e impacto social</h2>
       <p class="lede rv" data-t="l_vol"></p>
     </div>
+    <blockquote class="vq rv" data-t="vq"></blockquote>
   </div>
   <div class="vgrid" id="vol"></div>
+  <h3 class="vlh rv" data-t="vl_h">O que o voluntariado me deu</h3>
+  <div class="vlearn" id="vlearn"></div>
 </div></section>
 
 <section class="band" id="experiencia" style="background:var(--bg2)"><div class="wrap">
@@ -405,7 +408,7 @@ let L='pt';
 try{const s=localStorage.getItem('dp_lang');if(s==='en'||s==='pt')L=s;}catch(e){}
 
 const T={
- pt:{nav_about:"Sobre",nav_proj:"Projetos",nav_exp:"Experiência",nav_contact:"Contacto",nav_vol:"Voluntariado",vq:"A engenharia resolve problemas. O voluntariado lembrou-me para quem os resolvemos.",vl_h:"O que o voluntariado me deu",f_all:"Todos",ey_vol:"// voluntariado",h_vol:"Voluntariado e impacto social",l_vol:"Experiências de voluntariado e responsabilidade social.",
+ pt:{nav_about:"Sobre",nav_proj:"Projetos",nav_exp:"Experiência",nav_contact:"Contacto",nav_vol:"Voluntariado",vq:"A engenharia resolve problemas. O voluntariado lembrou-me para quem os resolvemos.",vl_h:"O que o voluntariado me deu",f_all:"Todos",ey_vol:"// voluntariado",h_vol:"Voluntariado e impacto social",l_vol:"Fora da engenharia, dou o meu tempo a causas sociais: no Banco Alimentar Contra a Fome, em recolhas solidárias, a dar explicações a colegas mais novos e como supervisor num campo de férias. Na escola, liderei o Departamento de Solidariedade da Associação de Estudantes. Foi aqui que aprendi a liderar pessoas e a transformar uma ideia numa iniciativa concreta.",
   status:"Engenharia Informática e Computação · FEUP",role:"Estudante do 3.º ano, focado em desenvolvimento de software e sistemas computacionais.",
   cta_proj:"Ver projetos",ey_about:"// sobre mim",h_about:"Engenharia, equipa e muito trabalho de campo.",
   skills:"Linguagens",tools:"Ferramentas e tecnologias",h_comp:"Competências",l_comp:"Competências técnicas e transversais, com indicação de onde as apliquei.",c_tech:"Competências técnicas",c_soft:"Competências transversais",ev:"Aplicado em",langs:"Línguas",
@@ -419,7 +422,7 @@ const T={
    "Fora das aulas, faço voluntariado no Banco Alimentar Contra a Fome, já fui supervisor num campo de férias e dei explicações a colegas mais novos. No secundário, liderei o Departamento de Solidariedade da Associação de Estudantes. Também jogo futebol federado no Ataense e na equipa da FEUP."],
   stats:[["10+","projetos desenvolvidos"],["10+","linguagens exploradas"],["23","unidades curriculares concluídas"],["3.º","ano de licenciatura"]],
   langList:[["Português","Nativo"],["Inglês","Avançado"]]},
- en:{nav_about:"About",nav_proj:"Projects",nav_exp:"Experience",nav_contact:"Contact",nav_vol:"Volunteering",vq:"Engineering solves problems. Volunteering reminded me who we solve them for.",vl_h:"What volunteering gave me",f_all:"All",ey_vol:"// volunteering",h_vol:"Volunteering and social impact",l_vol:"Volunteering and social responsibility.",
+ en:{nav_about:"About",nav_proj:"Projects",nav_exp:"Experience",nav_contact:"Contact",nav_vol:"Volunteering",vq:"Engineering solves problems. Volunteering reminded me who we solve them for.",vl_h:"What volunteering gave me",f_all:"All",ey_vol:"// volunteering",h_vol:"Volunteering and social impact",l_vol:"Outside engineering, I give my time to social causes: at Banco Alimentar Contra a Fome (Portugal's food bank), in donation drives, tutoring younger students and as a summer camp supervisor. At school, I led the Student Association's Solidarity Department. It's where I learned to lead people and turn an idea into a concrete initiative.",
   status:"Informatics and Computing Engineering · FEUP",role:"Third-year student focused on software development and computer systems.",
   cta_proj:"See projects",ey_about:"// about me",h_about:"Engineering, teamwork and plenty of practice.",
   skills:"Languages",tools:"Tools and technologies",h_comp:"Skills",l_comp:"Technical and soft skills, with where I applied them.",c_tech:"Technical skills",c_soft:"Soft skills",ev:"Applied in",langs:"Languages",
@@ -451,7 +454,7 @@ const SOFT=[
  ["Gestão do tempo|Time management","Licenciatura conciliada com futebol federado e universitário, com treinos e jogos semanais.|Degree balanced with federated and university football, with weekly training and matches."],
  ["Disciplina e resiliência|Discipline and resilience","Mais de 15 anos de desporto de competição, incluindo o Campeonato Nacional de Juniores.|15+ years of competitive sport, including the National Junior Championship."],
  ["Metodologias ágeis|Agile methods","Scrum em 4 sprints no LeafMark, com backlog repriorizado a partir de inquéritos a utilizadores.|Scrum over 4 sprints on LeafMark, reprioritising the backlog from user surveys."],
- ["Responsabilidade social|Social responsibility","Voluntariado no Banco Alimentar, em recolhas solidárias, em explicações e num campo de férias.|Volunteering at the food bank, donation drives, tutoring and a summer camp."]
+ ["Responsabilidade social|Social responsibility","Banco Alimentar, recolhas solidárias, explicações a colegas e supervisão num campo de férias.|Food bank, donation drives, tutoring younger students and supervising at a summer camp."]
 ];
 
 const P=[
@@ -501,18 +504,28 @@ const EXP=[
 
 const CAT={sys:"Sistemas|Systems",game:"Jogos|Games",mobile:"Mobile",web:"Web",oop:"POO|OOP"};
 const FIL=["all","sys","mobile","web","game"];
-const HL=[["","10+ projetos|10+ projects","projetos"],["","Voluntariado|Volunteering","voluntariado"],["","Futebol federado|Federated football","experiencia"]];
+const HL=[["💻","10+ projetos|10+ projects","projetos"],["🤝","Voluntariado · 5 experiências|Volunteering · 5 roles","voluntariado"],["⚽","Futebol federado|Federated football","experiencia"]];
 const VLEARN=[
  ["Liderança|Leadership","Coordenar uma equipa de colegas, dividir tarefas e manter toda a gente motivada até ao fim de cada campanha.|Coordinating a team of peers, splitting the work and keeping everyone motivated until each campaign was done."],
  ["Responsabilidade|Responsibility","Ter um grupo de crianças a meu cargo num campo de férias e colegas que contavam comigo para os testes.|Having a group of children in my care at a summer camp, and younger students counting on me before their tests."],
  ["Empatia e comunidade|Empathy and community","Perceber necessidades reais de pessoas reais, que é também o ponto de partida de um bom software.|Understanding real people's real needs, which is also where good software starts."]];
 let FCUR="all";
 const VOL=[
- {w:"",h:"Voluntário|Volunteer",o:"Banco Alimentar Contra a Fome",p:"Apoio na luta contra a fome e o desperdício alimentar.|Supporting the fight against hunger and food waste."},
- {w:"out 2023 – ago 2024|Oct 2023 – Aug 2024",h:"Chefe do Departamento de Solidariedade|Head of the Solidarity Department",o:"Associação de Estudantes · Colégio Paulo VI|Student Association · Colégio Paulo VI",p:"Organização e coordenação de campanhas solidárias na escola.|Organised and coordinated charity campaigns at school."},
- {w:"",h:"Recolhas solidárias|Donation drives",o:"Colégio Paulo VI",p:"Recolha de alimentos, roupa e brinquedos.|Collecting food, clothing and toys."},
- {w:"",h:"Explicador voluntário|Volunteer tutor",o:"Apoio ao estudo|Study support",p:"Explicações a colegas mais novos.|Tutoring younger students."},
- {w:"",h:"Supervisor|Supervisor",o:"Campo de férias|Summer camp",p:"Acompanhamento e orientação de grupos de crianças e jovens.|Looking after and guiding groups of children and teenagers."}
+ {ic:"🥫",w:"Voluntariado|Volunteering",h:"Voluntário|Volunteer",o:"Banco Alimentar Contra a Fome",
+  p:"Voluntário na luta contra a fome e o desperdício alimentar, numa das maiores redes de solidariedade em Portugal.|Volunteer in the fight against hunger and food waste, with one of Portugal's largest solidarity networks.",
+  b:["Trabalho em equipa com outros voluntários ao serviço da comunidade|Teamwork with other volunteers in service of the community","Responsabilidade e compromisso com uma causa|Responsibility and commitment to a cause"]},
+ {ic:"🤝",w:"out 2023 – ago 2024|Oct 2023 – Aug 2024",h:"Chefe do Departamento de Solidariedade|Head of the Solidarity Department",o:"Associação de Estudantes · Colégio Paulo VI|Student Association · Colégio Paulo VI",
+  p:"Liderei o departamento responsável pelas iniciativas solidárias da escola, da ideia à execução.|Led the department in charge of the school's charity initiatives, from idea to execution.",
+  b:["Organização e coordenação de campanhas solidárias com a comunidade escolar|Organised and coordinated charity campaigns with the school community","Liderança da equipa do departamento e divisão de tarefas|Led the department's team and split the work"]},
+ {ic:"📦",w:"Ensino secundário|Secondary school",h:"Recolhas solidárias|Donation drives",o:"Colégio Paulo VI · Gondomar",
+  p:"Participação em recolhas de alimentos, roupa e brinquedos na escola, para famílias e instituições que precisavam.|Took part in school food, clothing and toy drives for families and institutions in need.",
+  b:["Divulgação junto da comunidade escolar, recolha e triagem dos donativos|Promoting the drives to the school community, collecting and sorting donations","Alimentos, roupa e brinquedos|Food, clothing and toys"]},
+ {ic:"📚",w:"Voluntariado|Volunteering",h:"Explicações a colegas mais novos|Tutoring younger students",o:"Apoio ao estudo|Study support",
+  p:"Ajudei colegas mais novos a preparar-se para testes e exames, de forma voluntária.|Helped younger students prepare for tests and exams, on a voluntary basis.",
+  b:["Explicar a mesma matéria de várias formas até fazer sentido|Explaining the same topic in different ways until it clicks","Paciência, comunicação e acompanhamento|Patience, communication and follow-up"]},
+ {ic:"🏕️",w:"Verão|Summer",h:"Supervisor|Supervisor",o:"Campo de férias|Summer camp",
+  p:"Supervisor num campo de férias, responsável por acompanhar e orientar um grupo de crianças e jovens nas atividades.|Supervisor at a summer camp, responsible for looking after and guiding a group of children and teenagers during activities.",
+  b:["Responsabilidade pela segurança e bem-estar do grupo|Responsible for the group's safety and wellbeing","Gestão de grupo, organização de atividades e resolução de imprevistos|Group management, organising activities and handling the unexpected"]}
 ];
 
 const UCS=[
@@ -551,9 +564,10 @@ function render(){
       </div>
     </article>`).join('');
   $('others').innerHTML=OTH.map(o=>`<div class="oc"><div class="meta"><b>${o.uc}</b></div><h4>${pick(o.t)}</h4><p>${pick(o.d)}</p><span>${pick(o.tags)}</span></div>`).join('');
-  $('hl').innerHTML=HL.map(([ic,t,go])=>`<a href="#${go}">${pick(t)}</a>`).join('');
+  $('hl').innerHTML=HL.map(([ic,t,go])=>`<a href="#${go}"><span aria-hidden="true">${ic}</span>${pick(t)}</a>`).join('');
   $('pfil').innerHTML=FIL.map(f=>`<button type="button" data-f="${f}" class="${f===FCUR?'on':''}">${f==='all'?t.f_all:pick(CAT[f])}<b>${f==='all'?P.length:P.filter(p=>p.cat.split('|').includes(f)).length}</b></button>`).join('');
-  $('vol').innerHTML=VOL.map(v=>`<article class="vc rv">${v.w?`<div class="when">${pick(v.w)}</div>`:''}<h3>${pick(v.h)}</h3><div class="org">${pick(v.o)}</div><p>${pick(v.p)}</p></article>`).join('');
+  $('vlearn').innerHTML=VLEARN.map(([h,d],i)=>`<div class="vl rv"><i>${String(i+1).padStart(2,'0')}</i><h4>${pick(h)}</h4><p>${pick(d)}</p></div>`).join('');
+  $('vol').innerHTML=VOL.map(v=>`<article class="vc rv"><div class="vic" aria-hidden="true">${v.ic}</div><div class="when">${pick(v.w)}</div><h3>${pick(v.h)}</h3><div class="org">${pick(v.o)}</div><p>${pick(v.p)}</p><ul>${v.b.map(x=>`<li>${pick(x)}</li>`).join('')}</ul></article>`).join('');
   $('exp').innerHTML=EXP.map(e=>`<div class="it rv"><div class="when">${pick(e.w)}</div><h4>${pick(e.h)}</h4><div class="org">${pick(e.o)}</div><p>${pick(e.p)}</p>${e.hi?`<div class="hi">${e.img?`<img src="${e.img}" alt="" loading="lazy">`:''}<div>${pick(e.hi)}</div></div>`:''}</div>`).join('');
   $('edu').innerHTML=`
     <div class="it rv"><div class="when">2024 – 2027</div><h4>${L==='pt'?'Licenciatura em Engenharia Informática e Computação':'BSc in Informatics and Computing Engineering'}</h4><div class="org">${L==='pt'?'Faculdade de Engenharia da Universidade do Porto':'Faculty of Engineering, University of Porto'}</div>
