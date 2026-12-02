@@ -178,6 +178,18 @@ nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .oc h4{margin:0;font:600 17px "Space Grotesk",sans-serif}
 .oc p{margin:0;font-size:14px;color:#c3d1cc}
 .oc span{margin-top:auto;padding-top:6px;font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+/* volunteering */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:36px}
+.vc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px;overflow:hidden;transition:border-color .2s,transform .2s}
+.vc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--g),var(--c))}
+.vc:hover{border-color:rgba(52,211,153,.45);transform:translateY(-3px)}
+.vic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);margin-bottom:16px}
+.vc .when{font:500 13px "JetBrains Mono",monospace;color:var(--g)}
+.vc h3{margin:6px 0 2px;font:600 21px "Space Grotesk",sans-serif}
+.vc .org{color:var(--mute);font-size:15px}
+.vc p{margin:12px 0 0;color:#c3d1cc;font-size:15px}
+.vc ul{margin:12px 0 0;padding-left:18px;color:#c3d1cc;font-size:14.5px;display:grid;gap:6px}
+.vc li::marker{color:var(--g)}
 /* timeline */
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:36px}
 .cols h3.ct{font-size:16px;color:var(--mute);font-family:Inter;font-weight:500;margin-bottom:18px}
@@ -258,7 +270,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <nav><div class="wrap">
   <a class="logo" href="#top"><i>DP</i>David Pinto</a>
   <div class="links">
-    <a href="#sobre" data-t="nav_about">Sobre</a><a href="#projetos" data-t="nav_proj">Projetos</a><a href="#experiencia" data-t="nav_exp">Experiência</a><a href="#contacto" data-t="nav_contact">Contacto</a>
+    <a href="#projetos" data-t="nav_proj">Projetos</a><a href="#sobre" data-t="nav_about">Sobre</a><a href="#voluntariado" data-t="nav_vol">Voluntariado</a><a href="#experiencia" data-t="nav_exp">Experiência</a><a href="#contacto" data-t="nav_contact">Contacto</a>
   </div>
   <button class="lang" id="lang" type="button" aria-label="Mudar idioma / Change language"><b>PT</b> / EN</button>
   <div id="prog"></div>
@@ -287,7 +299,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 <section class="stats" aria-label="Resumo"><div class="wrap" id="stats"></div></section>
 
-<section class="band" id="sobre"><div class="wrap">
+<section class="band" id="projetos"><div class="wrap">
+  <span class="eyebrow rv" data-t="ey_proj">// projetos</span>
+  <h2 class="rv" data-t="h_proj">Projetos em destaque</h2>
+  <p class="lede rv" data-t="l_proj">Trabalhos da licenciatura, quase todos em equipa, com código público no GitHub. Desliza as imagens para ver mais.</p>
+  <div class="projects" id="projects"></div>
+  <div class="others rv" id="others"><h3 data-t="oth_h">Outros projetos do curso</h3><p data-t="oth_l">Desenvolvidos no GitLab da FEUP, com código privado.</p><div class="ogrid" id="others"></div></div>
+</div></section>
+
+<section class="band" id="sobre" style="background:var(--bg2)"><div class="wrap">
   <span class="eyebrow rv" data-t="ey_about">// sobre mim</span>
   <h2 class="rv" data-t="h_about">Engenharia, equipa e muito trabalho de campo.</h2>
   <div class="about">
@@ -307,15 +327,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   </div>
 </div></section>
 
-<section class="band" id="projetos" style="background:var(--bg2)"><div class="wrap">
-  <span class="eyebrow rv" data-t="ey_proj">// projetos</span>
-  <h2 class="rv" data-t="h_proj">Projetos em destaque</h2>
-  <p class="lede rv" data-t="l_proj">Trabalhos da licenciatura, quase todos em equipa, com código público no GitHub. Desliza as imagens para ver mais.</p>
-  <div class="projects" id="projects"></div>
-  <div class="others rv" id="others"><h3 data-t="oth_h">Outros projetos do curso</h3><p data-t="oth_l">Desenvolvidos no GitLab da FEUP, com código privado.</p><div class="ogrid" id="others"></div></div>
+<section class="band" id="voluntariado"><div class="wrap">
+  <span class="eyebrow rv" data-t="ey_vol">// voluntariado</span>
+  <h2 class="rv" data-t="h_vol">Voluntariado e impacto social</h2>
+  <p class="lede rv" data-t="l_vol">Para além da engenharia, dedico tempo a causas sociais. Foi também aqui que aprendi a liderar equipas e a organizar iniciativas com impacto real na comunidade.</p>
+  <div class="vgrid" id="vol"></div>
 </div></section>
 
-<section class="band" id="experiencia"><div class="wrap">
+<section class="band" id="experiencia" style="background:var(--bg2)"><div class="wrap">
   <span class="eyebrow rv" data-t="ey_exp">// percurso</span>
   <h2 class="rv" data-t="h_exp">Experiência e formação</h2>
   <div class="cols">
@@ -347,32 +366,32 @@ let L='pt';
 try{const s=localStorage.getItem('dp_lang');if(s==='en'||s==='pt')L=s;}catch(e){}
 
 const T={
- pt:{nav_about:"Sobre",nav_proj:"Projetos",nav_exp:"Experiência",nav_contact:"Contacto",
+ pt:{nav_about:"Sobre",nav_proj:"Projetos",nav_exp:"Experiência",nav_contact:"Contacto",nav_vol:"Voluntariado",ey_vol:"// voluntariado",h_vol:"Voluntariado e impacto social",l_vol:"Para além da engenharia, dedico tempo a causas sociais. Foi também aqui que aprendi a liderar equipas e a organizar iniciativas com impacto real na comunidade.",
   status:"Engenharia Informática e Computação · FEUP",role:"Estudante do 3.º ano, focado em desenvolvimento de software e sistemas computacionais.",
   cta_proj:"Ver projetos",ey_about:"// sobre mim",h_about:"Engenharia, equipa e muito trabalho de campo.",
   skills:"Linguagens",tools:"Ferramentas e tecnologias",h_comp:"Competências",l_comp:"Competências técnicas e transversais, com indicação de onde as apliquei.",c_tech:"Competências técnicas",c_soft:"Competências transversais",ev:"Aplicado em",langs:"Línguas",
-  ey_proj:"// projetos",h_proj:"Projetos em destaque",l_proj:"Ao longo da licenciatura desenvolvi vários projetos, quase sempre em equipa. Em destaque estão os que têm código público no GitHub; desliza as imagens para ver mais.",oth_h:"Outros projetos do curso",oth_l:"Desenvolvidos no GitLab da FEUP, com código privado.",
+  ey_proj:"// projetos",h_proj:"Projetos em destaque",l_proj:"Mais de dez projetos desenvolvidos na licenciatura, quase sempre em equipa: de drivers em C a aplicações móveis e plataformas web. Estes têm código público no GitHub; desliza as imagens para ver mais.",oth_h:"Outros projetos do curso",oth_l:"Desenvolvidos no GitLab da FEUP, com código privado.",
   ey_exp:"// percurso",h_exp:"Experiência e formação",c_exp:"Experiência",c_edu:"Formação",
   ey_contact:"// contacto",h_contact:"Vamos falar?",l_contact:"Estou disponível para conversar sobre projetos, oportunidades ou simplesmente trocar ideias.",
   code:"Ver código",go:"Ver",copy:"Copiar",open:"Abrir",copied:"Copiado ✓",ucs:"Ver todas as cadeiras",now:"presente",
   about:["Sou estudante do 3.º ano de Engenharia Informática e Computação na FEUP. Interessa-me sobretudo perceber como os sistemas funcionam de ponta a ponta, do hardware e do sistema operativo até à aplicação que o utilizador vê.",
    "Ao longo do curso trabalhei em áreas muito diferentes: engenharia de software, algoritmos, sistemas operativos, redes, segurança, bases de dados, desenvolvimento web e mobile e interação pessoa-computador. Pus isso em prática em mais de dez projetos, como um jogo em C construído sobre drivers próprios, uma aplicação móvel em Flutter desenvolvida em Scrum, uma plataforma web de gestão de ginásio e um protocolo de comunicação entre computadores.",
    "Quase todos esses projetos foram feitos em equipa, com Git, revisão de código e prazos curtos. Foi aí que aprendi a organizar trabalho, a comunicar decisões técnicas e a entregar algo que funciona.",
-   "Fora das aulas, jogo futebol federado no Ataense e na equipa da FEUP, e fiz voluntariado no Banco Alimentar Contra a Fome."],
+   "Fora das aulas, faço voluntariado no Banco Alimentar Contra a Fome e, no secundário, liderei o Departamento de Solidariedade da Associação de Estudantes. Também jogo futebol federado no Ataense e na equipa da FEUP."],
   stats:[["10+","projetos desenvolvidos"],["10+","linguagens exploradas"],["23","unidades curriculares concluídas"],["3.º","ano de licenciatura"]],
   langList:[["Português","Nativo"],["Inglês","Avançado"]]},
- en:{nav_about:"About",nav_proj:"Projects",nav_exp:"Experience",nav_contact:"Contact",
+ en:{nav_about:"About",nav_proj:"Projects",nav_exp:"Experience",nav_contact:"Contact",nav_vol:"Volunteering",ey_vol:"// volunteering",h_vol:"Volunteering and social impact",l_vol:"Beyond engineering, I give my time to social causes. It's also where I learned to lead teams and organise initiatives with a real impact on the community.",
   status:"Informatics and Computing Engineering · FEUP",role:"Third-year student focused on software development and computer systems.",
   cta_proj:"See projects",ey_about:"// about me",h_about:"Engineering, teamwork and plenty of practice.",
   skills:"Languages",tools:"Tools and technologies",h_comp:"Skills",l_comp:"Technical and soft skills, with where I applied them.",c_tech:"Technical skills",c_soft:"Soft skills",ev:"Applied in",langs:"Languages",
-  ey_proj:"// projects",h_proj:"Featured projects",l_proj:"I've built several projects throughout my degree, almost always in teams. Featured below are the ones with public code on GitHub; swipe the images to see more.",oth_h:"Other course projects",oth_l:"Built on FEUP's GitLab, with private code.",
+  ey_proj:"// projects",h_proj:"Featured projects",l_proj:"More than ten projects built during my degree, almost always in teams: from C drivers to mobile apps and web platforms. These have public code on GitHub; swipe the images to see more.",oth_h:"Other course projects",oth_l:"Built on FEUP's GitLab, with private code.",
   ey_exp:"// background",h_exp:"Experience and education",c_exp:"Experience",c_edu:"Education",
   ey_contact:"// contact",h_contact:"Let's talk",l_contact:"I'm happy to talk about projects, opportunities or just exchange ideas.",
   code:"View code",go:"View",copy:"Copy",open:"Open",copied:"Copied ✓",ucs:"See all courses",now:"present",
   about:["I'm a third-year Informatics and Computing Engineering student at FEUP. What interests me most is understanding how systems work end to end, from the hardware and the operating system up to the application the user sees.",
    "Throughout my degree I've worked across very different areas: software engineering, algorithms, operating systems, networks, security, databases, web and mobile development, and human-computer interaction. I've put this into practice in more than ten projects, such as a C game built on our own drivers, a Flutter mobile app developed with Scrum, a gym management web platform and a communication protocol between computers.",
    "Almost all of these projects were built in teams, with Git, code reviews and tight deadlines. That's where I learned to organise work, communicate technical decisions and deliver something that works.",
-   "Outside of class, I play federated football for Ataense and for the FEUP team, and I've volunteered with Banco Alimentar Contra a Fome."],
+   "Outside of class, I volunteer with Banco Alimentar Contra a Fome (Portugal's food bank), and in secondary school I led the Student Association's Solidarity Department. I also play federated football for Ataense and for the FEUP team."],
   stats:[["10+","projects built"],["10+","languages explored"],["23","courses completed"],["3rd","year of the degree"]],
   langList:[["Portuguese","Native"],["English","Advanced"]]}
 };
@@ -438,11 +457,16 @@ const EXP=[
   hi:"<b>2.º lugar nos Campeonatos Académicos do Porto</b>, com apuramento para os Campeonatos Nacionais Universitários.|<b>2nd place at the Porto Academic Championships</b>, qualifying for the National University Championships.",img:"img/18.jpg"},
  {w:"2010 – presente|2010 – present",h:"Futebolista federado|Federated football player",o:"C.R. Ataense · Divisão de Honra AF Porto",
   p:"Mais de 15 anos de futebol federado que desenvolveram disciplina, resiliência, gestão do tempo e espírito de equipa.|Over 15 years of federated football that built discipline, resilience, time management and team spirit.",
-  hi:"<b>Campeonato Nacional de Juniores 2024/25</b> pelo Gondomar SC: 1.º lugar na fase de manutenção.|<b>National Junior Championship 2024/25</b> with Gondomar SC: 1st place in the relegation stage.",img:"img/19.jpg"},
- {w:"out 2023 – ago 2024|Oct 2023 – Aug 2024",h:"Chefe do Departamento de Solidariedade|Head of the Solidarity Department",o:"Associação de Estudantes · Colégio Paulo VI|Student Association · Colégio Paulo VI",
-  p:"Organizei e coordenei campanhas solidárias com a comunidade escolar, liderando a equipa do departamento.|Organised and coordinated charity campaigns with the school community, leading the department's team."},
- {w:"Voluntariado|Volunteering",h:"Voluntário|Volunteer",o:"Banco Alimentar Contra a Fome",
-  p:"Apoio à missão de combate à fome e ao desperdício alimentar em Portugal.|Supported its mission to fight hunger and food waste in Portugal."}
+  hi:"<b>Campeonato Nacional de Juniores 2024/25</b> pelo Gondomar SC: 1.º lugar na fase de manutenção.|<b>National Junior Championship 2024/25</b> with Gondomar SC: 1st place in the relegation stage.",img:"img/19.jpg"}
+];
+
+const VOL=[
+ {ic:"🥫",w:"Voluntariado|Volunteering",h:"Voluntário|Volunteer",o:"Banco Alimentar Contra a Fome",
+  p:"Voluntário na luta contra a fome e o desperdício alimentar, uma das maiores redes de solidariedade em Portugal.|Volunteer in the fight against hunger and food waste, with one of Portugal's largest solidarity networks.",
+  b:["Contacto direto com a comunidade e trabalho em equipa com outros voluntários|Direct contact with the community and teamwork with other volunteers","Organização, responsabilidade e compromisso com uma causa|Organisation, responsibility and commitment to a cause"]},
+ {ic:"🤝",w:"out 2023 – ago 2024|Oct 2023 – Aug 2024",h:"Chefe do Departamento de Solidariedade|Head of the Solidarity Department",o:"Associação de Estudantes · Colégio Paulo VI|Student Association · Colégio Paulo VI",
+  p:"Liderei o departamento responsável pelas iniciativas solidárias da escola, da ideia à execução.|Led the department in charge of the school's charity initiatives, from idea to execution.",
+  b:["Organização e coordenação de campanhas solidárias com a comunidade escolar|Organised and coordinated charity campaigns with the school community","Liderança da equipa do departamento e divisão de tarefas|Led the department's team and split the work"]}
 ];
 
 const UCS=[
@@ -480,6 +504,7 @@ function render(){
       </div>
     </article>`).join('');
   $('others').innerHTML=OTH.map(o=>`<div class="oc"><div class="meta"><b>${o.uc}</b></div><h4>${pick(o.t)}</h4><p>${pick(o.d)}</p><span>${pick(o.tags)}</span></div>`).join('');
+  $('vol').innerHTML=VOL.map(v=>`<article class="vc rv"><div class="vic" aria-hidden="true">${v.ic}</div><div class="when">${pick(v.w)}</div><h3>${pick(v.h)}</h3><div class="org">${pick(v.o)}</div><p>${pick(v.p)}</p><ul>${v.b.map(x=>`<li>${pick(x)}</li>`).join('')}</ul></article>`).join('');
   $('exp').innerHTML=EXP.map(e=>`<div class="it rv"><div class="when">${pick(e.w)}</div><h4>${pick(e.h)}</h4><div class="org">${pick(e.o)}</div><p>${pick(e.p)}</p>${e.hi?`<div class="hi">${e.img?`<img src="${e.img}" alt="" loading="lazy">`:''}<div>${pick(e.hi)}</div></div>`:''}</div>`).join('');
   $('edu').innerHTML=`
     <div class="it rv"><div class="when">2024 – 2027</div><h4>${L==='pt'?'Licenciatura em Engenharia Informática e Computação':'BSc in Informatics and Computing Engineering'}</h4><div class="org">${L==='pt'?'Faculdade de Engenharia da Universidade do Porto':'Faculty of Engineering, University of Porto'}</div>
@@ -530,7 +555,7 @@ document.querySelectorAll('.si').forEach(b=>b.addEventListener('click',()=>{
 }));
 
 /* progress + active nav */
-const prog=$('prog'),secs=['sobre','projetos','experiencia','contacto'].map(id=>$(id)),navA=[...document.querySelectorAll('.links a')];
+const prog=$('prog'),secs=['projetos','sobre','voluntariado','experiencia','contacto'].map(id=>$(id)),navA=[...document.querySelectorAll('.links a')];
 const onScroll=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`;
   let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i;});navA.forEach((a,i)=>a.classList.toggle('on',i===k));};
 addEventListener('scroll',onScroll,{passive:true});
@@ -539,10 +564,11 @@ addEventListener('scroll',onScroll,{passive:true});
 const FLOORS=[
  {n:"Contacto|Contact",s:"Email · LinkedIn · GitHub",go:"contacto"},
  {n:"Formação|Education",s:"L.EIC · FEUP · 2024–2027|BSc · FEUP · 2024–2027",go:"edu"},
- {n:"Experiência|Experience",s:"AEFEUP · Ataense · Assoc. Estudantes|AEFEUP · Ataense · Student Assoc.",go:"experiencia"},
- {n:"Projetos|Projects",s:"10+ projetos desenvolvidos|10+ projects built",go:"projetos"},
+ {n:"Experiência|Experience",s:"AEFEUP · Ataense|AEFEUP · Ataense",go:"experiencia"},
+ {n:"Voluntariado|Volunteering",s:"Banco Alimentar · Solidariedade|Food bank · Solidarity",go:"voluntariado"},
  {n:"Competências|Skills",s:"Técnicas e transversais|Technical and soft skills",go:"competencias"},
- {n:"Sobre mim|About me",s:"Quem sou e o que me move|Who I am and what drives me",go:"sobre"}];
+ {n:"Sobre mim|About me",s:"Quem sou e o que me move|Who I am and what drives me",go:"sobre"},
+ {n:"Projetos|Projects",s:"10+ projetos desenvolvidos|10+ projects built",go:"projetos"}];
 let bldLang=()=>{};
 (()=>{
 const box=$('bld'),svg=$('bsvg'),lab=$('blab');if(!box)return;
